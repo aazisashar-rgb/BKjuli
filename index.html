@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi 4 Rumpun Penjurusan SMA — Layanan Klasikal BK Kelas X</title>
+    <style>
+        /* ==================== VARIABEL & RESET ==================== */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+
+            /* Tema Utama */
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --primary-soft: #eef2ff;
+
+            /* Tema 4 Rumpun */
+            --tek-main: #4f46e5;
+            --tek-grad: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+            --tek-soft: #eef2ff;
+            --tek-border: #c7d2fe;
+
+            --sains-main: #059669;
+            --sains-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            --sains-soft: #ecfdf5;
+            --sains-border: #a7f3d0;
+
+            --sos-main: #d97706;
+            --sos-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            --sos-soft: #fffbeb;
+            --sos-border: #fde68a;
+
+            --hum-main: #9333ea;
+            --hum-grad: linear-gradient(135deg, #9333ea 0%, #e11d48 100%);
+            --hum-soft: #faf5ff;
+            --hum-border: #e9d5ff;
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.14);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==================== NAVBAR STICKY ==================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--tek-grad);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #eef2ff 55%, #f8fafc 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 56px 0 72px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #c7d2fe;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 .text-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 50%, #059669 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--tek-grad);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.45);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -6px rgba(79, 70, 229, 0.55);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .hero-visual svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 18px 28px rgba(79, 70, 229, 0.12));
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-visual {
+                max-width: 360px;
+            }
+        }
+
+        /* ==================== SECTION HEADER ==================== */
+        .section {
+            padding: 72px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 44px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== 4 KARTU RUMPUN ==================== */
+        .rumpun-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .rumpun-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .rumpun-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .rumpun-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .rumpun-card[data-theme="teknologi"]:hover { border-color: var(--tek-main); }
+        .rumpun-card[data-theme="sains"]:hover { border-color: var(--sains-main); }
+        .rumpun-card[data-theme="sosial"]:hover { border-color: var(--sos-main); }
+        .rumpun-card[data-theme="humaniora"]:hover { border-color: var(--hum-main); }
+
+        .card-banner {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-banner svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .banner-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .mapel-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 22px;
+        }
+
+        .chip {
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .card-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .rumpun-card[data-theme="teknologi"] .card-action-btn { color: var(--tek-main); background: var(--tek-soft); }
+        .rumpun-card[data-theme="sains"] .card-action-btn { color: var(--sains-main); background: var(--sains-soft); }
+        .rumpun-card[data-theme="sosial"] .card-action-btn { color: var(--sos-main); background: var(--sos-soft); }
+        .rumpun-card[data-theme="humaniora"] .card-action-btn { color: var(--hum-main); background: var(--hum-soft); }
+
+        .rumpun-card:hover .card-action-btn {
+            transform: translateX(2px);
+        }
+
+        /* ==================== REFLEKSI MINAT INTERAKTIF ==================== */
+        .refleksi-section {
+            background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-card {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 36px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-card {
+                padding: 24px 18px;
+            }
+        }
+
+        .quiz-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .quiz-progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--tek-grad);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quiz-option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .quiz-option-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            transform: translateX(4px);
+        }
+
+        .quiz-result {
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-result.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: var(--primary-soft);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .result-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .result-desc {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 24px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .bk-note {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.86rem;
+            color: #92400e;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        /* ==================== 4 LANGKAH TINDAK LANJUT ==================== */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 960px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-num {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .step-1 .step-num { background: var(--tek-grad); }
+        .step-2 .step-num { background: var(--sains-grad); }
+        .step-3 .step-num { background: var(--sos-grad); }
+        .step-4 .step-num { background: var(--hum-grad); }
+
+        .step-card h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 44px 0;
+            border-top: 4px solid var(--primary);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-brand h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .footer-identity {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-identity strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* ==================== MODAL DETAIL ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .modal-dialog {
+            background: #ffffff;
+            width: 100%;
+            max-width: 860px;
+            max-height: 92vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-header {
+            padding: 24px 28px;
+            color: #ffffff;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .modal-header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .modal-eyebrow {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .modal-title {
+            font-size: clamp(1.35rem, 3vw, 1.85rem);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .modal-close-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: rotate(90deg);
+        }
+
+        /* Tab pindah cepat antar 4 rumpun */
+        .modal-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 28px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .modal-tab-btn {
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .modal-tab-btn:hover {
+            border-color: #94a3b8;
+            color: var(--text-main);
+        }
+
+        .modal-tab-btn.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+
+        .modal-body {
+            padding: 26px 28px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        @media (max-width: 600px) {
+            .modal-header, .modal-tabs, .modal-body {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+        }
+
+        .modal-section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .char-box {
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .mapel-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .mapel-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mapel-item {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .mapel-item strong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .mapel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .mapel-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .jurusan-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .jurusan-pill {
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        /* 3 Kartu Profesi di Modal */
+        .profesi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .profesi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profesi-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profesi-svg-box {
+            width: 100%;
+            height: 130px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .profesi-svg-box svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .profesi-info {
+            padding: 14px;
+            flex: 1;
+        }
+
+        .profesi-info h5 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .profesi-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .tindak-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tindak-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .tindak-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .modal-footer {
+            padding: 14px 28px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .btn-close-footer {
+            padding: 9px 20px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-close-footer:hover {
+            background: #cbd5e1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="#beranda" class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <strong>BK Karir SMA</strong>
+                    <span>Layanan Klasikal Kelas X</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#rumpun">4 Rumpun</a></li>
+                <li><a href="#refleksi">Refleksi Minat</a></li>
+                <li><a href="#tindak-lanjut">Tindak Lanjut</a></li>
+            </ul>
+
+            <a href="#refleksi" class="nav-cta">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"></path>
+                </svg>
+                <span>Cek Minat</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <header id="beranda" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>RPL Layanan Klasikal BK • Kelas X • Bidang Karir</span>
+                </div>
+                <h1>
+                    Panduan Pemilihan <br>
+                    <span class="text-gradient">4 Rumpun Penjurusan SMA</span>
+                </h1>
+                <p>
+                    Memilih mata pelajaran pilihan (<strong>mapel jangkar</strong>) sejak Kelas X adalah langkah strategis untuk menyelaraskan minat, bakat, dan arah jurusan kuliah impianmu. Yuk, kenali 4 rumpun penjurusan beserta gambaran profesinya!
+                </p>
+                <div class="hero-actions">
+                    <a href="#rumpun" class="btn btn-primary">
+                        <span>Jelajahi 4 Rumpun</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#refleksi" class="btn btn-secondary">
+                        <span>Cek Refleksi Minat</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ilustrasi SVG Hero: Masa Depan Karir Siswa SMA -->
+            <div class="hero-visual" aria-hidden="true">
+                <svg viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heroBg" x1="0" y1="0" x2="460" y2="360" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#E0E7FF"/>
+                            <stop offset="1" stop-color="#D1FAE5"/>
+                        </linearGradient>
+                        <linearGradient id="cardGrad1" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#4F46E5"/>
+                            <stop offset="1" stop-color="#2563EB"/>
+                        </linearGradient>
+                        <linearGradient id="cardGrad2" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#059669"/>
+                            <stop offset="1" stop-color="#0D9488"/>
+                        </linearGradient>
+                        <linearGradient id="cardGrad3" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#F59E0B"/>
+                            <stop offset="1" stop-color="#EA580C"/>
+                        </linearGradient>
+                        <linearGradient id="cardGrad4" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#9333EA"/>
+                            <stop offset="1" stop-color="#E11D48"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Latar Belakang -->
+                    <rect x="20" y="20" width="420" height="320" rx="32" fill="url(#heroBg)"/>
+                    <circle cx="385" cy="75" r="45" fill="#FFFFFF" fill-opacity="0.45"/>
+                    <circle cx="80" cy="290" r="55" fill="#FFFFFF" fill-opacity="0.45"/>
+
+                    <!-- Garis Arah Karir -->
+                    <path d="M230 185 L115 95 M230 185 L345 95 M230 185 L115 270 M230 185 L345 270" stroke="#6366F1" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+                    <!-- 4 Node Rumpun -->
+                    <!-- Teknologi -->
+                    <rect x="52" y="55" width="116" height="68" rx="16" fill="#FFFFFF"/>
+                    <rect x="64" y="69" width="36" height="36" rx="10" fill="url(#cardGrad1)"/>
+                    <rect x="73" y="79" width="18" height="12" rx="2" stroke="#FFFFFF" stroke-width="2"/>
+                    <line x1="77" y1="95" x2="87" y2="95" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="108" y="75" width="46" height="8" rx="4" fill="#1E293B"/>
+                    <rect x="108" y="89" width="34" height="6" rx="3" fill="#94A3B8"/>
+
+                    <!-- Sains -->
+                    <rect x="292" y="55" width="116" height="68" rx="16" fill="#FFFFFF"/>
+                    <rect x="304" y="69" width="36" height="36" rx="10" fill="url(#cardGrad2)"/>
+                    <path d="M322 77 V97 M312 87 H332" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="348" y="75" width="46" height="8" rx="4" fill="#1E293B"/>
+                    <rect x="348" y="89" width="34" height="6" rx="3" fill="#94A3B8"/>
+
+                    <!-- Sosial -->
+                    <rect x="52" y="236" width="116" height="68" rx="16" fill="#FFFFFF"/>
+                    <rect x="64" y="250" width="36" height="36" rx="10" fill="url(#cardGrad3)"/>
+                    <circle cx="82" cy="268" r="9" stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M73 268 H91 M82 259 C85 263 85 273 82 277" stroke="#FFFFFF" stroke-width="1.6"/>
+                    <rect x="108" y="256" width="46" height="8" rx="4" fill="#1E293B"/>
+                    <rect x="108" y="270" width="34" height="6" rx="3" fill="#94A3B8"/>
+
+                    <!-- Humaniora -->
+                    <rect x="292" y="236" width="116" height="68" rx="16" fill="#FFFFFF"/>
+                    <rect x="304" y="250" width="36" height="36" rx="10" fill="url(#cardGrad4)"/>
+                    <path d="M313 262 C317 260 321 260 322 262 C323 260 327 260 331 262 V276 C327 274 323 274 322 276 C321 274 317 274 313 276 Z" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+                    <rect x="348" y="256" width="46" height="8" rx="4" fill="#1E293B"/>
+                    <rect x="348" y="270" width="34" height="6" rx="3" fill="#94A3B8"/>
+
+                    <!-- Pusat: Kompas & Toga Siswa -->
+                    <circle cx="230" cy="185" r="54" fill="#FFFFFF"/>
+                    <circle cx="230" cy="185" r="44" fill="#4F46E5"/>
+                    <!-- Ikon Topi Toga -->
+                    <polygon points="230,160 260,174 230,188 200,174" fill="#FFFFFF"/>
+                    <path d="M212 182 V196 C212 201 248 201 248 196 V182" fill="#C7D2FE"/>
+                    <line x1="256" y1="176" x2="256" y2="198" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="256" cy="200" r="3.5" fill="#FDE047"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SEKSI 4 KARTU RUMPUN ==================== -->
+    <section id="rumpun" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Eksplorasi Rumpun SMA</span>
+                <h2 class="section-title">Kenali 4 Rumpun Penjurusan</h2>
+                <p class="section-desc">
+                    Klik salah satu kartu di bawah ini untuk membuka rincian <strong>Mapel Jangkar Usulan</strong>, <strong>Contoh Arah Jurusan Kuliah</strong>, <strong>Gambaran Profesi</strong>, dan <strong>Langkah Tindak Lanjut</strong>.
+                </p>
+            </div>
+
+            <div id="rumpun-grid" class="rumpun-grid">
+                <!-- Dirender otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REFLEKSI CEPAT MINAT SISWA ==================== -->
+    <section id="refleksi" class="section refleksi-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Aktivitas Interaktif Siswa Kelas X</span>
+                <h2 class="section-title">Refleksi Cepat Minat Siswa</h2>
+                <p class="section-desc">
+                    Jawab 4 pertanyaan singkat berikut untuk melihat rumpun mana yang paling menarik untuk kamu eksplorasi lebih dalam.
+                </p>
+            </div>
+
+            <div class="quiz-card">
+                <div id="quiz-active-area">
+                    <div class="quiz-progress-meta">
+                        <span id="quiz-step-label">Pertanyaan 1 dari 4</span>
+                        <span id="quiz-percent-label">25%</span>
+                    </div>
+                    <div class="quiz-progress-track">
+                        <div id="quiz-progress-fill" class="quiz-progress-fill" style="width: 25%;"></div>
+                    </div>
+
+                    <h3 id="quiz-question" class="quiz-question"></h3>
+                    <div id="quiz-options" class="quiz-options"></div>
+                </div>
+
+                <div id="quiz-result" class="quiz-result">
+                    <span class="result-badge">Rekomendasi Eksplorasi Awal</span>
+                    <h3 id="result-title" class="result-title"></h3>
+                    <p id="result-desc" class="result-desc"></p>
+
+                    <div class="result-actions">
+                        <button id="result-open-btn" class="btn btn-primary">
+                            <span>Buka Detail Rumpun Ini</span>
+                        </button>
+                        <button onclick="resetQuiz()" class="btn btn-secondary">
+                            <span>Ulangi Refleksi</span>
+                        </button>
+                    </div>
+
+                    <div class="bk-note">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <div>
+                            <strong>Catatan Penting BK:</strong> Hasil ini merupakan <em>alat refleksi awal</em>, bukan penentu mutlak. Diskusikan kecenderungan minatmu bersama <strong>Guru BK</strong> dan orang tua dengan mempertimbangkan nilai rapor serta cita-cita karirmu.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4 LANGKAH TINDAK LANJUT ==================== -->
+    <section id="tindak-lanjut" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Panduan Strategis Kelas X</span>
+                <h2 class="section-title">4 Langkah Tindak Lanjut Pemilihan Rumpun</h2>
+                <p class="section-desc">
+                    Ikuti 4 langkah sistematis ini agar keputusan memilih mata pelajaran pilihan di Fase F (Kelas XI & XII) menjadi mantap dan terarah.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card step-1">
+                    <div class="step-num">1</div>
+                    <h3>Kenali Potensi &amp; Nilai Rapor</h3>
+                    <p>Evaluasi mata pelajaran yang paling kamu kuasai, nilai rapor semester berjalan, serta aktivitas belajar yang membuatmu antusias.</p>
+                </div>
+
+                <div class="step-card step-2">
+                    <div class="step-num">2</div>
+                    <h3>Diskusi dengan Orang Tua</h3>
+                    <p>Sampaikan minat dan rencana jurusan kuliahmu secara terbuka kepada orang tua untuk menyamakan pandangan dan mendapat dukungan penuh.</p>
+                </div>
+
+                <div class="step-card step-3">
+                    <div class="step-num">3</div>
+                    <h3>Konsultasi dengan Guru BK</h3>
+                    <p>Manfaatkan layanan konseling karir di ruang BK untuk memetakan kecocokan mapel jangkar dengan syarat masuk perguruan tinggi tujuan.</p>
+                </div>
+
+                <div class="step-card step-4">
+                    <div class="step-num">4</div>
+                    <h3>Tetapkan Pilihan Mapel Pilihan</h3>
+                    <p>Ambil keputusan secara sadar dan bertanggung jawab, lalu berkomitmen belajar optimal pada rumpun mata pelajaran yang telah dipilih.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <h4>Panduan Pemilihan 4 Rumpun Penjurusan SMA</h4>
+                <p>Layanan Klasikal Bimbingan dan Konseling – Bidang Karir Kelas X</p>
+            </div>
+            <div class="footer-identity">
+                <div>Guru BK: <strong>Andi Arjulia Sari, S.Pd.,Gr.</strong></div>
+                <div>Sekolah: <strong>SMA Negeri 15 Wajo</strong></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL INTERAKTIF ==================== -->
+    <div id="rumpun-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div id="modal-header" class="modal-header">
+                <div class="modal-header-top">
+                    <div>
+                        <div class="modal-eyebrow">Detail Rumpun Penjurusan SMA</div>
+                        <h3 id="modal-title" class="modal-title"></h3>
+                    </div>
+                    <button onclick="closeModal()" class="modal-close-btn" aria-label="Tutup modal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Pindah Cepat Antar 4 Rumpun -->
+            <div id="modal-tabs" class="modal-tabs"></div>
+
+            <!-- Isi Modal -->
+            <div class="modal-body">
+                <!-- 1. Karakter Siswa -->
+                <div>
+                    <h4 class="modal-section-title">1. Karakter Siswa yang Cocok</h4>
+                    <div id="modal-char-box" class="char-box"></div>
+                </div>
+
+                <!-- 2. Peran Mata Pelajaran Jangkar -->
+                <div>
+                    <h4 class="modal-section-title">2. Peran Mata Pelajaran Jangkar Usulan</h4>
+                    <div id="modal-mapel-grid" class="mapel-detail-grid"></div>
+                </div>
+
+                <!-- 3. Contoh Arah Jurusan Kuliah -->
+                <div>
+                    <h4 class="modal-section-title">3. Contoh Arah Jurusan Kuliah</h4>
+                    <div id="modal-jurusan-pills" class="jurusan-pills"></div>
+                </div>
+
+                <!-- 4. Gambaran Profesi & Dunia Kerja -->
+                <div>
+                    <h4 class="modal-section-title">4. Gambaran Profesi &amp; Dunia Kerja</h4>
+                    <div id="modal-profesi-grid" class="profesi-grid"></div>
+                </div>
+
+                <!-- 5. Langkah Tindak Lanjut Spesifik -->
+                <div>
+                    <h4 class="modal-section-title">5. Langkah Tindak Lanjut Spesifik</h4>
+                    <ul id="modal-tindak-list" class="tindak-list"></ul>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="btn-close-footer">Tutup Jendela</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & ILUSTRASI SVG INLINE ==================== -->
+    <script>
+        // ==================== 4 ILUSTRASI BANNER RUMPUN (SVG INLINE) ====================
+        const bannerSVGs = {
+            teknologi: `
+                <svg viewBox="0 0 520 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="bgTek" x1="0" y1="0" x2="520" y2="220" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#312E81"/>
+                            <stop offset="1" stop-color="#2563EB"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="520" height="220" fill="url(#bgTek)"/>
+                    <circle cx="450" cy="40" r="80" fill="#60A5FA" fill-opacity="0.2"/>
+                    <circle cx="70" cy="190" r="70" fill="#818CF8" fill-opacity="0.2"/>
+                    <!-- Grid blueprint -->
+                    <path d="M0 55 H520 M0 110 H520 M0 165 H520 M130 0 V220 M260 0 V220 M390 0 V220" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+                    <!-- Laptop / Monitor Coding -->
+                    <rect x="145" y="48" width="160" height="104" rx="12" fill="#0F172A" stroke="#93C5FD" stroke-width="3"/>
+                    <rect x="157" y="60" width="136" height="80" rx="6" fill="#1E293B"/>
+                    <rect x="168" y="72" width="46" height="7" rx="3.5" fill="#38BDF8"/>
+                    <rect x="220" y="72" width="28" height="7" rx="3.5" fill="#818CF8"/>
+                    <rect x="178" y="87" width="68" height="7" rx="3.5" fill="#34D399"/>
+                    <rect x="178" y="102" width="52" height="7" rx="3.5" fill="#FBBF24"/>
+                    <rect x="168" y="117" width="84" height="7" rx="3.5" fill="#60A5FA"/>
+                    <path d="M125 156 H325 L312 172 H138 Z" fill="#CBD5E1"/>
+                    <!-- Gear Teknik -->
+                    <g transform="translate(365, 115)">
+                        <circle r="34" fill="#60A5FA" fill-opacity="0.25"/>
+                        <circle r="24" stroke="#F8FAFC" stroke-width="7" stroke-dasharray="9 6"/>
+                        <circle r="10" fill="#FFFFFF"/>
+                    </g>
+                    <!-- Chip / Sirkuit -->
+                    <rect x="60" y="72" width="52" height="52" rx="10" fill="#4F46E5" stroke="#C7D2FE" stroke-width="2.5"/>
+                    <rect x="74" y="86" width="24" height="24" rx="4" fill="#E0E7FF"/>
+                    <path d="M86 58 V72 M86 124 V138 M46 98 H60 M112 98 H126" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+            sains: `
+                <svg viewBox="0 0 520 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="bgSains" x1="0" y1="0" x2="520" y2="220" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#065F46"/>
+                            <stop offset="1" stop-color="#0D9488"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="520" height="220" fill="url(#bgSains)"/>
+                    <circle cx="440" cy="180" r="85" fill="#34D399" fill-opacity="0.2"/>
+                    <circle cx="90" cy="40" r="65" fill="#5EEAD4" fill-opacity="0.18"/>
+                    <!-- Tabung Erlenmeyer -->
+                    <path d="M225 50 H265 V76 L295 148 C299 158 292 168 281 168 H209 C198 168 191 158 195 148 L225 76 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+                    <path d="M210 128 H280 L290 151 C293 158 288 164 280 164 H210 C202 164 197 158 200 151 Z" fill="#10B981"/>
+                    <circle cx="235" cy="144" r="5" fill="#A7F3D0"/>
+                    <circle cx="255" cy="138" r="4" fill="#A7F3D0"/>
+                    <circle cx="248" cy="153" r="3" fill="#FFFFFF"/>
+                    <!-- Simbol Medis Plus -->
+                    <rect x="330" y="64" width="76" height="76" rx="20" fill="#FFFFFF" fill-opacity="0.18" stroke="#A7F3D0" stroke-width="2"/>
+                    <path d="M368 82 V122 M348 102 H388" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+                    <!-- Daun & DNA -->
+                    <path d="M90 155 C90 105 135 80 165 80 C165 115 140 155 90 155 Z" fill="#34D399"/>
+                    <path d="M90 155 L145 100" stroke="#065F46" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="430" cy="68" r="14" stroke="#99F6E4" stroke-width="3"/>
+                    <circle cx="458" cy="94" r="9" fill="#99F6E4"/>
+                </svg>
+            `,
+            sosial: `
+                <svg viewBox="0 0 520 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="bgSos" x1="0" y1="0" x2="520" y2="220" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#B45309"/>
+                            <stop offset="1" stop-color="#EA580C"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="520" height="220" fill="url(#bgSos)"/>
+                    <circle cx="450" cy="50" r="80" fill="#FDE68A" fill-opacity="0.22"/>
+                    <circle cx="65" cy="180" r="70" fill="#FDBA74" fill-opacity="0.2"/>
+                    <!-- Grafik Pertumbuhan Ekonomi -->
+                    <rect x="64" y="62" width="136" height="106" rx="16" fill="#FFFFFF" fill-opacity="0.95"/>
+                    <rect x="84" y="122" width="20" height="30" rx="4" fill="#FDBA74"/>
+                    <rect x="114" y="104" width="20" height="48" rx="4" fill="#F59E0B"/>
+                    <rect x="144" y="84" width="20" height="68" rx="4" fill="#EA580C"/>
+                    <path d="M84 106 L116 88 L156 72" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Globe Dunia -->
+                    <circle cx="290" cy="115" r="52" fill="#FFFBEB" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="3"/>
+                    <ellipse cx="290" cy="115" rx="24" ry="52" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <line x1="238" y1="115" x2="342" y2="115" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <path d="M248 88 H332 M248 142 H332" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8"/>
+                    <!-- Timbangan Hukum -->
+                    <path d="M415 65 V158 M390 158 H440 M382 86 H448" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M382 86 L370 116 H394 Z" fill="#FDE68A"/>
+                    <path d="M448 86 L436 116 H460 Z" fill="#FDE68A"/>
+                </svg>
+            `,
+            humaniora: `
+                <svg viewBox="0 0 520 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="bgHum" x1="0" y1="0" x2="520" y2="220" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6B21A8"/>
+                            <stop offset="1" stop-color="#E11D48"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="520" height="220" fill="url(#bgHum)"/>
+                    <circle cx="445" cy="175" r="80" fill="#FDA4AF" fill-opacity="0.22"/>
+                    <circle cx="80" cy="45" r="68" fill="#D8B4FE" fill-opacity="0.2"/>
+                    <!-- Buku Terbuka -->
+                    <path d="M165 72 C195 62 232 66 250 80 C268 66 305 62 335 72 V162 C305 152 268 156 250 170 C232 156 195 152 165 162 Z" fill="#FFFFFF" fill-opacity="0.95"/>
+                    <line x1="250" y1="80" x2="250" y2="170" stroke="#CBD5E1" stroke-width="2.5"/>
+                    <rect x="182" y="92" width="52" height="6" rx="3" fill="#C084FC"/>
+                    <rect x="182" y="108" width="44" height="6" rx="3" fill="#E2E8F0"/>
+                    <rect x="182" y="124" width="48" height="6" rx="3" fill="#E2E8F0"/>
+                    <rect x="266" y="92" width="52" height="6" rx="3" fill="#FB7185"/>
+                    <rect x="266" y="108" width="44" height="6" rx="3" fill="#E2E8F0"/>
+                    <rect x="266" y="124" width="48" height="6" rx="3" fill="#E2E8F0"/>
+                    <!-- Balon Komunikasi -->
+                    <rect x="64" y="68" width="72" height="50" rx="16" fill="#FDE047"/>
+                    <polygon points="82,118 96,118 82,134" fill="#FDE047"/>
+                    <circle cx="86" cy="93" r="4.5" fill="#7E22CE"/>
+                    <circle cx="100" cy="93" r="4.5" fill="#7E22CE"/>
+                    <circle cx="114" cy="93" r="4.5" fill="#7E22CE"/>
+                    <!-- Palet Seni -->
+                    <circle cx="410" cy="112" r="42" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="395" cy="98" r="7" fill="#FDE047"/>
+                    <circle cx="420" cy="94" r="7" fill="#38BDF8"/>
+                    <circle cx="428" cy="116" r="7" fill="#4ADE80"/>
+                    <circle cx="404" cy="126" r="7" fill="#FB7185"/>
+                </svg>
+            `
+        };
+
+        // ==================== 12 ILUSTRASI PROFESI (SVG INLINE) ====================
+        const profesiSVGs = {
+            // Teknologi
+            software: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#EEF2FF"/>
+                    <rect x="50" y="22" width="160" height="82" rx="10" fill="#1E293B"/>
+                    <rect x="60" y="32" width="140" height="62" rx="5" fill="#0F172A"/>
+                    <rect x="70" y="42" width="42" height="6" rx="3" fill="#38BDF8"/>
+                    <rect x="118" y="42" width="26" height="6" rx="3" fill="#A78BFA"/>
+                    <rect x="78" y="55" width="64" height="6" rx="3" fill="#34D399"/>
+                    <rect x="78" y="68" width="50" height="6" rx="3" fill="#FBBF24"/>
+                    <rect x="70" y="81" width="76" height="6" rx="3" fill="#60A5FA"/>
+                    <rect x="115" y="104" width="30" height="8" fill="#94A3B8"/>
+                    <rect x="92" y="112" width="76" height="6" rx="3" fill="#64748B"/>
+                </svg>
+            `,
+            insinyur: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#E0F2FE"/>
+                    <!-- Helm Proyek -->
+                    <path d="M88 78 C88 48 112 32 130 32 C148 32 172 48 172 78 Z" fill="#F59E0B"/>
+                    <rect x="78" y="74" width="104" height="12" rx="6" fill="#D97706"/>
+                    <rect x="122" y="32" width="16" height="42" rx="4" fill="#FBBF24"/>
+                    <!-- Gear Kecil -->
+                    <circle cx="195" cy="90" r="16" stroke="#2563EB" stroke-width="5" stroke-dasharray="6 4"/>
+                    <circle cx="195" cy="90" r="6" fill="#2563EB"/>
+                    <rect x="52" y="96" width="156" height="8" rx="4" fill="#93C5FD"/>
+                </svg>
+            `,
+            arsitek: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#EFF6FF"/>
+                    <!-- Blueprint Gedung -->
+                    <rect x="44" y="20" width="172" height="90" rx="8" fill="#1D4ED8"/>
+                    <path d="M44 45 H216 M44 70 H216 M44 95 H216 M88 20 V110 M132 20 V110 M176 20 V110" stroke="#FFFFFF" stroke-opacity="0.18"/>
+                    <rect x="86" y="40" width="44" height="58" stroke="#FFFFFF" stroke-width="2.5" fill="#3B82F6"/>
+                    <rect x="130" y="56" width="38" height="42" stroke="#FFFFFF" stroke-width="2.5" fill="#60A5FA"/>
+                    <rect x="96" y="50" width="8" height="10" fill="#DBEAFE"/>
+                    <rect x="112" y="50" width="8" height="10" fill="#DBEAFE"/>
+                    <rect x="96" y="68" width="8" height="10" fill="#DBEAFE"/>
+                    <rect x="112" y="68" width="8" height="10" fill="#DBEAFE"/>
+                </svg>
+            `,
+            // Sains & Kesehatan
+            dokter: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#ECFDF5"/>
+                    <rect x="78" y="20" width="104" height="90" rx="18" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+                    <circle cx="130" cy="65" r="28" fill="#10B981"/>
+                    <path d="M130 50 V80 M115 65 H145" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="62" cy="45" r="10" fill="#6EE7B7"/>
+                    <circle cx="200" cy="88" r="12" fill="#34D399"/>
+                </svg>
+            `,
+            apoteker: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#F0FDFA"/>
+                    <!-- Kapsul & Botol Lab -->
+                    <rect x="72" y="42" width="54" height="62" rx="10" fill="#0D9488"/>
+                    <rect x="82" y="28" width="34" height="14" rx="4" fill="#115E59"/>
+                    <rect x="82" y="56" width="34" height="24" rx="4" fill="#FFFFFF"/>
+                    <path d="M99 62 V74 M93 68 H105" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Kapsul -->
+                    <g transform="translate(166, 68) rotate(-30)">
+                        <rect x="-26" y="-12" width="52" height="24" rx="12" fill="#F59E0B"/>
+                        <path d="M0 -12 H14 C20.6 -12 26 -6.6 26 0 C26 6.6 20.6 12 14 12 H0 Z" fill="#14B8A6"/>
+                    </g>
+                </svg>
+            `,
+            gizi: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#ECFDF5"/>
+                    <!-- Daun & Mikroskop Sederhana -->
+                    <path d="M84 96 C84 52 126 30 156 30 C156 64 132 96 84 96 Z" fill="#059669"/>
+                    <path d="M84 96 L138 46" stroke="#A7F3D0" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="176" cy="78" r="24" fill="#FDE047" stroke="#F59E0B" stroke-width="3"/>
+                    <path d="M168 78 L174 84 L186 70" stroke="#065F46" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            `,
+            // Sosial
+            ekonomi: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#FFFBEB"/>
+                    <rect x="56" y="22" width="148" height="86" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+                    <rect x="78" y="68" width="20" height="26" rx="4" fill="#FDBA74"/>
+                    <rect x="108" y="54" width="20" height="40" rx="4" fill="#F59E0B"/>
+                    <rect x="138" y="40" width="20" height="54" rx="4" fill="#EA580C"/>
+                    <circle cx="176" cy="44" r="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                    <path d="M176 38 V50 M172 42 H180" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            `,
+            hukum: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#FFF7ED"/>
+                    <!-- Palu Hakim / Timbangan -->
+                    <path d="M130 26 V100 M98 100 H162 M82 44 H178" stroke="#B45309" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M82 44 L66 78 H98 Z" fill="#F59E0B"/>
+                    <path d="M178 44 L162 78 H194 Z" fill="#F59E0B"/>
+                    <circle cx="130" cy="26" r="7" fill="#EA580C"/>
+                </svg>
+            `,
+            diplomat: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#FEF3C7"/>
+                    <circle cx="130" cy="65" r="40" fill="#EA580C"/>
+                    <ellipse cx="130" cy="65" rx="18" ry="40" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <line x1="90" y1="65" x2="170" y2="65" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <path d="M98 45 H162 M98 85 H162" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+                </svg>
+            `,
+            // Humaniora
+            psikolog: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#FAF5FF"/>
+                    <circle cx="102" cy="64" r="28" fill="#A855F7" fill-opacity="0.2"/>
+                    <circle cx="158" cy="64" r="28" fill="#F43F5E" fill-opacity="0.2"/>
+                    <!-- Hati / Empati -->
+                    <path d="M130 92 C130 92 98 72 98 52 C98 42 106 36 115 36 C122 36 127 40 130 45 C133 40 138 36 145 36 C154 36 162 42 162 52 C162 72 130 92 130 92 Z" fill="#9333EA"/>
+                </svg>
+            `,
+            komunikasi: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#FFF1F2"/>
+                    <!-- Mikrofon & Balon Bicara -->
+                    <rect x="74" y="34" width="66" height="44" rx="14" fill="#E11D48"/>
+                    <polygon points="88,78 102,78 88,92" fill="#E11D48"/>
+                    <rect x="88" y="48" width="38" height="5" rx="2.5" fill="#FFFFFF"/>
+                    <rect x="88" y="60" width="26" height="5" rx="2.5" fill="#FECDD3"/>
+                    <!-- Kamera / Media -->
+                    <rect x="148" y="54" width="46" height="34" rx="8" fill="#7E22CE"/>
+                    <circle cx="171" cy="71" r="9" fill="#E9D5FF"/>
+                </svg>
+            `,
+            desainer: `
+                <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="260" height="130" fill="#F5F3FF"/>
+                    <circle cx="130" cy="65" r="40" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="3"/>
+                    <circle cx="114" cy="52" r="8" fill="#F43F5E"/>
+                    <circle cx="142" cy="48" r="8" fill="#F59E0B"/>
+                    <circle cx="150" cy="72" r="8" fill="#10B981"/>
+                    <circle cx="122" cy="82" r="8" fill="#3B82F6"/>
+                </svg>
+            `
+        };
+
+        // ==================== DATA LENGKAP 4 RUMPUN ====================
+        const rumpunData = [
+            {
+                id: 'teknologi',
+                nama: 'Teknologi dan Rekayasa',
+                shortName: 'Teknologi',
+                badgeProfesi: 'IT, Teknik & Arsitektur',
+                ringkasan: 'Cocok bagi siswa yang menyukai logika, hitungan, pemecahan masalah teknis, serta merancang sistem, bangunan, mesin, atau teknologi digital.',
+                karakter: 'Teliti, senang menganalisis persoalan secara logis, menyukai tantangan matematika/fisika, serta tertarik merancang perangkat, aplikasi, atau infrastruktur modern.',
+                theme: {
+                    grad: 'var(--tek-grad)',
+                    main: 'var(--tek-main)',
+                    soft: 'var(--tek-soft)',
+                    border: 'var(--tek-border)',
+                    textDark: '#1e1b4b'
+                },
+                mapel: [
+                    { nama: 'Matematika Lanjut', peran: 'Pondasi utama kalkulus, aljabar, dan pemodelan logika untuk seluruh bidang teknik dan komputasi.' },
+                    { nama: 'Fisika', peran: 'Memahami hukum mekanika, kelistrikan, gelombang, dan energi yang vital untuk rekayasa.' },
+                    { nama: 'Kimia', peran: 'Penting untuk pemahaman material, reaksi, dan proses industri (terutama Teknik Kimia & Material).' },
+                    { nama: 'Informatika', peran: 'Melatih berpikir komputasional, algoritma, dan dasar pemrograman untuk era digital.' }
+                ],
+                jurusan: [
+                    'Teknik Sipil', 'Teknik Mesin', 'Teknik Elektro', 'Teknik Kimia', 'Teknik Industri',
+                    'Ilmu Komputer', 'Sistem Informasi', 'Sains Data', 'Arsitektur'
+                ],
+                profesi: [
+                    {
+                        nama: 'Software Engineer / Data Scientist',
+                        svg: profesiSVGs.software,
+                        tugas: 'Merancang aplikasi, sistem digital, kecerdasan buatan, dan mengolah data besar untuk solusi bisnis.'
+                    },
+                    {
+                        nama: 'Insinyur Teknik (Sipil/Elektro/Mesin)',
+                        svg: profesiSVGs.insinyur,
+                        tugas: 'Merencanakan, membangun, dan mengoptimalkan mesin, sistem kelistrikan, serta konstruksi industri.'
+                    },
+                    {
+                        nama: 'Arsitek & Perancang Infrastruktur',
+                        svg: profesiSVGs.arsitek,
+                        tugas: 'Mendesain bangunan fungsional, ramah lingkungan, dan estetis untuk hunian maupun fasilitas publik.'
+                    }
+                ],
+                tindakLanjut: [
+                    'Perkuat dasar Matematika dan Fisika sejak Kelas X karena menjadi syarat utama prodi teknik dan komputer.',
+                    'Cek daftar mata pelajaran pendukung SNBP untuk jurusan teknik/IT di PTN incaranmu.',
+                    'Ikuti ekstrakurikuler Robotika, Coding, atau Karya Ilmiah Remaja (KIR) untuk mengasah portofolio.',
+                    'Konsultasikan dengan Guru BK untuk memetakan minatmu antara bidang teknik fisik atau teknologi digital.'
+                ]
+            },
+            {
+                id: 'sains',
+                nama: 'Sains dan Kesehatan',
+                shortName: 'Sains & Kesehatan',
+                badgeProfesi: 'Medis, Farmasi & Riset',
+                ringkasan: 'Cocok bagi siswa yang tertarik pada ilmu hayati, kesehatan manusia, obat-obatan, kelestarian alam, serta riset laboratorium.',
+                karakter: 'Memiliki rasa ingin tahu tinggi terhadap tubuh manusia dan alam, tekun dalam pengamatan laboratorium, teliti, serta memiliki empati dan kepedulian sosial.',
+                theme: {
+                    grad: 'var(--sains-grad)',
+                    main: 'var(--sains-main)',
+                    soft: 'var(--sains-soft)',
+                    border: 'var(--sains-border)',
+                    textDark: '#064e3b'
+                },
+                mapel: [
+                    { nama: 'Matematika Lanjut', peran: 'Mendukung analisis data riset, statistika kesehatan, dan perhitungan dosis atau biometrika.' },
+                    { nama: 'Biologi', peran: 'Mapel inti untuk memahami anatomi, fisiologi, genetika, mikrobiologi, dan ekosistem hayati.' },
+                    { nama: 'Kimia', peran: 'Sangat krusial untuk biokimia, farmakologi (obat-obatan), nutrisi, dan analisis laboratorium.' },
+                    { nama: 'Fisika', peran: 'Membantu memahami biofisika, alat medis (radiologi/optik), dan prinsip dasar lingkungan.' }
+                ],
+                jurusan: [
+                    'Kedokteran', 'Kedokteran Gigi', 'Farmasi', 'Keperawatan', 'Gizi',
+                    'Kesehatan Masyarakat', 'Biologi', 'Pertanian', 'Kehutanan'
+                ],
+                profesi: [
+                    {
+                        nama: 'Dokter & Tenaga Medis',
+                        svg: profesiSVGs.dokter,
+                        tugas: 'Mendiagnosis, mengobati, merawat pasien, serta melakukan upaya pencegahan penyakit di masyarakat.'
+                    },
+                    {
+                        nama: 'Apoteker / Peneliti Farmasi',
+                        svg: profesiSVGs.apoteker,
+                        tugas: 'Mengembangkan formula obat, memastikan keamanan sediaan farmasi, dan memberi edukasi penggunaan obat.'
+                    },
+                    {
+                        nama: 'Ahli Gizi & Peneliti Biologi/Pertanian',
+                        svg: profesiSVGs.gizi,
+                        tugas: 'Menyusun pola gizi seimbang, meneliti pangan berkelanjutan, serta menjaga kelestarian hayati dan hutan.'
+                    }
+                ],
+                tindakLanjut: [
+                    'Jaga konsistensi nilai Biologi dan Kimia sejak semester awal karena persaingan prodi kesehatan cukup tinggi.',
+                    'Pahami perbedaan jalur karir medis klinis (Kedokteran/Keperawatan), farmasi/gizi, kesehatan masyarakat, dan hayati.',
+                    'Aktif dalam kegiatan PMR, olimpiade Biologi/Kimia, atau seminar kesehatan sekolah.',
+                    'Diskusikan strategi target nilai rapor dan pilihan PTN bersama Guru BK serta orang tua.'
+                ]
+            },
+            {
+                id: 'sosial',
+                nama: 'Sosial',
+                shortName: 'Sosial',
+                badgeProfesi: 'Bisnis, Hukum & Diplomasi',
+                ringkasan: 'Cocok bagi siswa yang peka terhadap fenomena masyarakat, dunia bisnis, keuangan, hukum, kebijakan publik, dan dinamika global.',
+                karakter: 'Kritis terhadap isu sosial, senang berdiskusi dan berargumentasi, tertarik pada manajemen/ekonomi, aturan hukum, serta hubungan antarnegara dan tata ruang.',
+                theme: {
+                    grad: 'var(--sos-grad)',
+                    main: 'var(--sos-main)',
+                    soft: 'var(--sos-soft)',
+                    border: 'var(--sos-border)',
+                    textDark: '#78350f'
+                },
+                mapel: [
+                    { nama: 'Sosiologi', peran: 'Menganalisis struktur masyarakat, perubahan sosial, dan dinamika kelompok manusia.' },
+                    { nama: 'Geografi', peran: 'Memahami tata ruang, kependudukan, lingkungan, dan pemetaan wilayah.' },
+                    { nama: 'Ekonomi', peran: 'Pondasi utama untuk memahami keuangan, bisnis, akuntansi, pasar, dan kebijakan ekonomi.' },
+                    { nama: 'Sejarah Lanjut', peran: 'Melatih berpikir kronologis dan kritis terhadap peristiwa politik, hukum, dan peradaban.' },
+                    { nama: 'Antropologi', peran: 'Memahami keragaman budaya, adat istiadat, dan pola hidup masyarakat secara mendalam.' }
+                ],
+                jurusan: [
+                    'Ekonomi', 'Manajemen', 'Akuntansi', 'Ilmu Hukum', 'Ilmu Politik',
+                    'Hubungan Internasional', 'Sosiologi', 'Geografi', 'Perencanaan Wilayah'
+                ],
+                profesi: [
+                    {
+                        nama: 'Analis Keuangan / Akuntan & Manajer Bisnis',
+                        svg: profesiSVGs.ekonomi,
+                        tugas: 'Mengelola keuangan perusahaan, menyusun strategi bisnis, audit, dan analisis investasi.'
+                    },
+                    {
+                        nama: 'Hakim / Pengacara / Praktisi Hukum',
+                        svg: profesiSVGs.hukum,
+                        tugas: 'Menegakkan keadilan, memberikan pendampingan hukum, dan menyusun regulasi atau kontrak.'
+                    },
+                    {
+                        nama: 'Diplomat & Perencana Wilayah Kota',
+                        svg: profesiSVGs.diplomat,
+                        tugas: 'Menjalin kerja sama internasional antarnegara serta merancang tata kota yang teratur dan berkelanjutan.'
+                    }
+                ],
+                tindakLanjut: [
+                    'Asah kemampuan literasi membaca, analisis data ekonomi/sosial, serta keterampilan debat dan presentasi.',
+                    'Sesuaikan mapel pilihan dengan jurusan kuliah (misal: Ekonomi untuk Akuntansi/Manajemen, Sosiologi/Sejarah untuk Hukum/HI).',
+                    'Ikuti organisasi siswa (OSIS/MPK), lomba debat, atau kegiatan kewirausahaan di sekolah.',
+                    'Konsultasikan prospek karir sektor bisnis, pemerintahan, maupun diplomasi bersama Guru BK.'
+                ]
+            },
+            {
+                id: 'humaniora',
+                nama: 'Humaniora',
+                shortName: 'Humaniora',
+                badgeProfesi: 'Psikologi, Media & Seni',
+                ringkasan: 'Cocok bagi siswa yang kreatif, komunikatif, menyukai bahasa, budaya, seni, pemikiran mendalam, serta memahami perilaku manusia.',
+                karakter: 'Ekspresif, peka terhadap estetika dan perasaan orang lain, gemar membaca atau menulis, tertarik mempelajari bahasa asing, serta menikmati komunikasi kreatif.',
+                theme: {
+                    grad: 'var(--hum-grad)',
+                    main: 'var(--hum-main)',
+                    soft: 'var(--hum-soft)',
+                    border: 'var(--hum-border)',
+                    textDark: '#581c87'
+                },
+                mapel: [
+                    { nama: 'Bahasa Indonesia Lanjut', peran: 'Mempertajam kemampuan menulis kritis, sastra, jurnalistik, dan komunikasi persuasif.' },
+                    { nama: 'Bahasa Inggris Lanjut', peran: 'Kunci akses literatur global, komunikasi internasional, pariwisata, dan industri kreatif.' },
+                    { nama: 'Bahasa Asing', peran: 'Membuka wawasan lintas budaya dan keunggulan kompetitif di bidang sastra dan pariwisata.' },
+                    { nama: 'Antropologi', peran: 'Memperkaya pemahaman tentang budaya, seni, nilai kemanusiaan, dan perilaku masyarakat.' }
+                ],
+                jurusan: [
+                    'Sastra dan Bahasa', 'Ilmu Komunikasi', 'Psikologi', 'Sejarah',
+                    'Filsafat', 'Seni', 'Kajian Budaya', 'Pariwisata'
+                ],
+                profesi: [
+                    {
+                        nama: 'Psikolog & Konselor',
+                        svg: profesiSVGs.psikolog,
+                        tugas: 'Membantu individu memahami perilaku, kesehatan mental, pengembangan diri, dan pemecahan masalah.'
+                    },
+                    {
+                        nama: 'Jurnalis / Praktisi Komunikasi & Kreator Konten',
+                        svg: profesiSVGs.komunikasi,
+                        tugas: 'Memproduksi berita, mengelola komunikasi publik (PR), serta menciptakan konten kreatif di media.'
+                    },
+                    {
+                        nama: 'Desainer / Kurator Budaya & Profesional Pariwisata',
+                        svg: profesiSVGs.desainer,
+                        tugas: 'Menciptakan karya visual/seni, melestarikan warisan budaya, dan mengelola destinasi pariwisata.'
+                    }
+                ],
+                tindakLanjut: [
+                    'Kembangkan kemampuan bahasa asing, public speaking, serta keterampilan menulis atau bercerita (storytelling).',
+                    'Mulai kumpulkan portofolio karya (tulisan, desain, seni, atau video) terutama jika mengincar jurusan Seni/Komunikasi.',
+                    'Cek syarat khusus jurusan Psikologi atau Komunikasi di PTN tujuan bersama Guru BK.',
+                    'Ikuti ekstrakurikuler jurnalistik, teater, seni, atau klub bahasa asing untuk mengasah bakatmu.'
+                ]
+            }
+        ];
+
+        // ==================== RENDER 4 KARTU RUMPUN ====================
+        function renderRumpunCards() {
+            const grid = document.getElementById('rumpun-grid');
+            grid.innerHTML = rumpunData.map(r => `
+                <article class="rumpun-card" data-theme="${r.id}" onclick="openModal('${r.id}')" tabindex="0"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${r.id}');}">
+                    <div class="card-banner">
+                        ${bannerSVGs[r.id]}
+                        <span class="banner-badge">${r.badgeProfesi}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${r.nama}</h3>
+                        <p class="card-desc">${r.ringkasan}</p>
+                        <div class="mapel-label">Mapel Jangkar Usulan:</div>
+                        <div class="chip-group">
+                            ${r.mapel.map(m => `<span class="chip">${m.nama}</span>`).join('')}
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-meta">${r.jurusan.length} Arah Kuliah • 3 Profesi</span>
+                            <span class="card-action-btn">Lihat Detail &amp; Prospek Kuliah &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==================== LOGIKA MODAL DETAIL ====================
+        const modalBackdrop = document.getElementById('rumpun-modal');
+
+        function openModal(rumpunId) {
+            const data = rumpunData.find(r => r.id === rumpunId);
+            if (!data) return;
+
+            // Header warna dinamis
+            const header = document.getElementById('modal-header');
+            header.style.background = data.theme.grad;
+            document.getElementById('modal-title').textContent = data.nama;
+
+            // Tab pindah cepat antar 4 rumpun
+            document.getElementById('modal-tabs').innerHTML = rumpunData.map(r => `
+                <button class="modal-tab-btn ${r.id === rumpunId ? 'active' : ''}" onclick="openModal('${r.id}')">
+                    ${r.shortName}
+                </button>
+            `).join('');
+
+            // 1. Karakter Siswa
+            const charBox = document.getElementById('modal-char-box');
+            charBox.style.background = data.theme.soft;
+            charBox.style.borderColor = data.theme.border;
+            charBox.style.color = data.theme.textDark;
+            charBox.textContent = data.karakter;
+
+            // 2. Mapel Jangkar
+            document.getElementById('modal-mapel-grid').innerHTML = data.mapel.map(m => `
+                <div class="mapel-item">
+                    <strong>
+                        <span class="mapel-dot" style="background:${data.theme.main};"></span>
+                        ${m.nama}
+                    </strong>
+                    <p>${m.peran}</p>
+                </div>
+            `).join('');
+
+            // 3. Contoh Arah Jurusan Kuliah
+            document.getElementById('modal-jurusan-pills').innerHTML = data.jurusan.map(j => `
+                <span class="jurusan-pill" style="background:${data.theme.soft}; color:${data.theme.textDark}; border-color:${data.theme.border};">
+                    ${j}
+                </span>
+            `).join('');
+
+            // 4. Gambaran Profesi (3 Kartu SVG)
+            document.getElementById('modal-profesi-grid').innerHTML = data.profesi.map(p => `
+                <div class="profesi-card">
+                    <div class="profesi-svg-box">${p.svg}</div>
+                    <div class="profesi-info">
+                        <h5>${p.nama}</h5>
+                        <p>${p.tugas}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // 5. Langkah Tindak Lanjut
+            document.getElementById('modal-tindak-list').innerHTML = data.tindakLanjut.map((item, idx) => `
+                <li>
+                    <span class="tindak-num" style="background:${data.theme.main};">${idx + 1}</span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            modalBackdrop.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+                closeModal();
+            }
+        });
+
+        // ==================== LOGIKA REFLEKSI MINAT SISWA ====================
+        const quizQuestions = [
+            {
+                q: '1. Jika ada proyek kelompok di sekolah, peran mana yang paling membuatmu bersemangat?',
+                options: [
+                    { text: 'Merancang sistem, membuat aplikasi/prototype, atau menghitung teknisnya.', rumpun: 'teknologi' },
+                    { text: 'Melakukan eksperimen laboratorium, meneliti alam, atau topik kesehatan.', rumpun: 'sains' },
+                    { text: 'Menganalisis isu masyarakat, menyusun strategi bisnis, atau mengatur anggaran.', rumpun: 'sosial' },
+                    { text: 'Menulis naskah, mendesain visual, presentasi kreatif, atau memahami sudut pandang orang.', rumpun: 'humaniora' }
+                ]
+            },
+            {
+                q: '2. Topik bacaan atau tontonan edukatif mana yang paling sering menarik perhatianmu?',
+                options: [
+                    { text: 'Inovasi AI, robotika, arsitektur modern, dan cara kerja mesin/teknologi.', rumpun: 'teknologi' },
+                    { text: 'Kesehatan tubuh manusia, dunia medis, nutrisi, atau pelestarian flora & fauna.', rumpun: 'sains' },
+                    { text: 'Berita ekonomi, hukum, politik global, sejarah, dan fenomena sosial.', rumpun: 'sosial' },
+                    { text: 'Psikologi manusia, sastra, bahasa asing, seni, budaya, dan pariwisata.', rumpun: 'humaniora' }
+                ]
+            },
+            {
+                q: '3. Aktivitas belajar seperti apa yang paling terasa nyaman untukmu?',
+                options: [
+                    { text: 'Memecahkan soal logika, matematika, fisika, dan tantangan pemrograman.', rumpun: 'teknologi' },
+                    { text: 'Mengamati proses biologi, reaksi kimia, dan keterkaitannya dengan kehidupan.', rumpun: 'sains' },
+                    { text: 'Berdiskusi studi kasus sosial, berdebat argumen, dan membaca data ekonomi.', rumpun: 'sosial' },
+                    { text: 'Berekspresi lewat bahasa, seni, komunikasi publik, dan kajian budaya.', rumpun: 'humaniora' }
+                ]
+            },
+            {
+                q: '4. Bayangkan 5–7 tahun ke depan, lingkungan kerja mana yang paling kamu impikan?',
+                options: [
+                    { text: 'Perusahaan teknologi, firma arsitektur, atau industri rekayasa & manufaktur.', rumpun: 'teknologi' },
+                    { text: 'Rumah sakit, laboratorium riset, industri farmasi, atau konservasi alam.', rumpun: 'sains' },
+                    { text: 'Perusahaan finansial/bisnis, lembaga hukum, pemerintahan, atau organisasi internasional.', rumpun: 'sosial' },
+                    { text: 'Media kreatif, biro psikologi, industri pariwisata, penerbitan, atau dunia seni.', rumpun: 'humaniora' }
+                ]
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScores = { teknologi: 0, sains: 0, sosial: 0, humaniora: 0 };
+
+        function renderQuiz() {
+            const current = quizQuestions[quizIndex];
+            const percent = Math.round(((quizIndex + 1) / quizQuestions.length) * 100);
+
+            document.getElementById('quiz-step-label').textContent = `Pertanyaan ${quizIndex + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quiz-percent-label').textContent = `${percent}%`;
+            document.getElementById('quiz-progress-fill').style.width = `${percent}%`;
+            document.getElementById('quiz-question').textContent = current.q;
+
+            document.getElementById('quiz-options').innerHTML = current.options.map(opt => `
+                <button class="quiz-option-btn" onclick="chooseOption('${opt.rumpun}')">
+                    <span>${opt.text}</span>
+                    <span style="font-size:1.1rem; color:#94a3b8;">&rarr;</span>
+                </button>
+            `).join('');
+        }
+
+        function chooseOption(rumpunId) {
+            quizScores[rumpunId]++;
+            quizIndex++;
+            if (quizIndex < quizQuestions.length) {
+                renderQuiz();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            let bestId = 'teknologi';
+            let maxVal = -1;
+            for (const key in quizScores) {
+                if (quizScores[key] > maxVal) {
+                    maxVal = quizScores[key];
+                    bestId = key;
+                }
+            }
+
+            const result = rumpunData.find(r => r.id === bestId);
+            document.getElementById('quiz-active-area').style.display = 'none';
+            const resBox = document.getElementById('quiz-result');
+            resBox.classList.add('active');
+
+            document.getElementById('result-title').textContent = `Rumpun ${result.nama}`;
+            document.getElementById('result-desc').textContent = `Berdasarkan jawabanmu, kamu menunjukkan ketertarikan yang kuat pada rumpun ${result.nama}. ${result.ringkasan}`;
+            document.getElementById('result-open-btn').onclick = () => openModal(result.id);
+        }
+
+        function resetQuiz() {
+            quizIndex = 0;
+            quizScores = { teknologi: 0, sains: 0, sosial: 0, humaniora: 0 };
+            document.getElementById('quiz-result').classList.remove('active');
+            document.getElementById('quiz-active-area').style.display = 'block';
+            renderQuiz();
+        }
+
+        // Inisialisasi saat halaman siap
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRumpunCards();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
